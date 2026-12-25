@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Negocio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Mi Negocio</h1>
+    <p>Servicios profesionales y productos de calidad</p>
+  </header>
+
+  <main>
+    <!-- Servicios -->
+    <section>
+      <h2>Servicios</h2>
+      <ul>
+        <li>Consultoría personalizada</li>
+        <li>Diseño de soluciones</li>
+        <li>Soporte continuo</li>
+      </ul>
+    </section>
+
+    <!-- Productos -->
+    <section>
+      <h2>Productos</h2>
+      <div class="producto">
+        <h3>Producto A</h3>
+        <p>Descripción breve del producto.</p>
+        <a class="btn-whatsapp" href="https://wa.me/15551234567?text=Hola,%20me%20interesa%20el%20Producto%20A" target="_blank">
+          Consultar por WhatsApp
+        </a>
+      </div>
+      <div class="producto">
+        <h3>Producto B</h3>
+        <p>Descripción breve del producto.</p>
+        <a class="btn-whatsapp" href="https://wa.me/15551234567?text=Hola,%20me%20interesa%20el%20Producto%20B" target="_blank">
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- Video de YouTube -->
+    <section>
+      <h2>Conoce más</h2>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/TU_VIDEO_ID" 
+              title="Video" frameborder="0" allowfullscreen></iframe>
+    </section>
+
+    <!-- Enlace a Google Drive -->
+    <section>
+      <h2>Recursos descargables</h2>
+      <p>Descarga nuestros archivos desde Google Drive:</p>
+      <a href="https://drive.google.com/TU_ENLACE" target="_blank">Abrir carpeta en Drive</a>
+    </section>
+
+    <!-- Formulario de contacto -->
+    <section>
+      <h2>Contáctanos</h2>
+      <form action="https://formspree.io/f/TU_FORM_ID" method="POST">
+        <label>Nombre <input type="text" name="nombre" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Mensaje <textarea name="mensaje" required></textarea></label>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Mi Negocio</p>
+  </footer>
+</body>
+</html>
