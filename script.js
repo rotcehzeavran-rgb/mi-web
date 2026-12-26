@@ -1,103 +1,63 @@
-/* =================================
-   NARVAEZ SOLUCIONES — Animaciones JS
-   No requiere cambios en el HTML
-================================= */
+/* Narvaez Soluciones — interacciones */
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector(".site-header");
 
-// 1. REVEAL AL HACER SCROLL
-// Las secciones aparecen suavemente cuando entran en pantalla
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1 });
+  // Efecto discreto en el encabezado al desplazarse.
+  const actualizarHeader = () => {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 20);
+  };
+  actualizarHeader();
+  window.addEventListener("scroll", actualizarHeader, { passive: true });
 
-document.querySelectorAll('section, .producto').forEach(el => {
-  el.classList.add('reveal');
-  observer.observe(el);
-});
+  // Mostrar los bloques cuando entran en pantalla.
+  const elementos = document.querySelectorAll(".reveal");
+  const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// 2. HEADER QUE CAMBIA AL BAJAR
-// El encabezado se vuelve más compacto y con sombra al hacer scroll
-const header = document.querySelector('header');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    header.classList.add('scrolled');
+  if ("IntersectionObserver" in window && !reducirMovimiento) {
+    const observador = new IntersectionObserver((entradas, observer) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visible");
+          observer.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    elementos.forEach((elemento) => observador.observe(elemento));
   } else {
-    header.classList.remove('scrolled');
+    elementos.forEach((elemento) => elemento.classList.add("visible"));
   }
-});
 
-// 3. CONTADOR ANIMADO EN EL TÍTULO
-// El subtítulo "Servicios profesionales de informática" se escribe letra a letra
-const subtitulo = document.querySelector('header p');
-if (subtitulo) {
-  const textoOriginal = subtitulo.textContent;
-  subtitulo.textContent = '';
-  let i = 0;
-  function escribir() {
-    if (i < textoOriginal.length) {
-      subtitulo.textContent += textoOriginal.charAt(i);
-      i++;
-      setTimeout(escribir, 50);
-    }
-  }
-  escribir();
-}
+  // Año automático en el pie de página.
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-// 4. EFECTO DE CLIC EN BOTONES WHATSAPP
-// Al hacer clic, el botón hace una pequeña animación antes de abrir WhatsApp
-document.querySelectorAll('.btn-whatsapp').forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    btn.style.transform = 'scale(0.95)';
-    setTimeout(() => {
-      btn.style.transform = '';
-    }, 150);
+  // Evitar que un enlace interno intente buscar un destino inexistente.
+  document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
+    enlace.addEventListener("click", (event) => {
+      const selector = enlace.getAttribute("href");
+      if (!selector || selector === "#") return;
+      const destino = document.querySelector(selector);
+      if (destino) {
+        event.preventDefault();
+        destino.scrollIntoView({
+          behavior: reducirMovimiento ? "auto" : "smooth",
+          block: "start"
+        });
+      }
+    });
+  });
+
+  // Efecto de onda en botones, sin interferir con el envío del formulario.
+  document.querySelectorAll("button.button").forEach((boton) => {
+    boton.addEventListener("pointerdown", (event) => {
+      const rect = boton.getBoundingClientRect();
+      const onda = document.createElement("span");
+      onda.className = "ripple";
+      onda.style.left = `${event.clientX - rect.left}px`;
+      onda.style.top = `${event.clientY - rect.top}px`;
+      boton.appendChild(onda);
+      window.setTimeout(() => onda.remove(), 650);
+    });
   });
 });
-
-// 5. EFECTO DE ONDA EN BOTONES DEL FORMULARIO
-// Al hacer clic en "Enviar", se muestra una onda visual
-document.querySelectorAll('button').forEach(btn => {
-  btn.addEventListener('click', function(e) {
-    const ripple = document.createElement('span');
-    ripple.classList.add('ripple');
-    this.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 600);
-  });
-});
-
-// 6. RESALTAR SECCIÓN ACTIVA
-// La sección visible en pantalla recibe un estilo sutil
-const secciones = document.querySelectorAll('section');
-const observerSeccion = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('activa');
-    } else {
-      entry.target.classList.remove('activa');
-    }
-  });
-}, { threshold: 0.5 });
-
-secciones.forEach(sec => observerSeccion.observe(sec));
-
-// 7. SCROLL SUAVE PARA ENLACES INTERNOS (si los agregas después)
-document.querySelectorAll('a[href^="#"]').forEach(enlace => {
-  enlace.addEventListener('click', (e) => {
-    const destino = document.querySelector(enlace.getAttribute('href'));
-    if (destino) {
-      e.preventDefault();
-      destino.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-});
-
-// 8. RESPETAR PREFERENCIA DE MOVIMIENTO REDUCIDO
-// Si el usuario prefiere menos animaciones, no ejecutamos las animaciones JS
-const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (prefiereMenosMovimiento) {
-  // Desactivar reveal y contador
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-}

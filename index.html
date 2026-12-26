@@ -3,75 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NARVAEZ SOLUCIONES</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Narvaez Soluciones: servicios profesionales de informática, programas personalizados y soporte tecnológico.">
+  <title>Narvaez Soluciones | Tecnología a tu medida</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>NARVAEZ SOLUCIONES</h1>
-    <p>Servicios profesionales de informática</p>
+  <header class="site-header" id="inicio">
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Narvaez Soluciones, inicio">
+        <span class="brand-mark">N</span>
+        <span>NARVAEZ <strong>SOLUCIONES</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#productos">Productos</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#contacto" class="nav-cta">Contáctanos</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- Servicios -->
-    <section>
-      <h2>Servicios</h2>
-      <ul>
-        <li>Programas Personalizados</li>
-        <li>Diseño de soluciones</li>
-        <li>Soporte continuo</li>
-      </ul>
-    </section>
-
-    <!-- Productos -->
-    <section>
-      <h2>Productos</h2>
-      <div class="producto">
-        <h3>Producto A</h3>
-        <p>Descripción breve del producto.</p>
-        <a class="btn-whatsapp" href="https://wa.me/50496345174?text=Hola,%20me%20interesa%20el%20Producto%20A" target="_blank">
-          Consultar por WhatsApp
-        </a>
+    <section class="hero">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-content reveal">
+        <span class="eyebrow"><span class="status-dot"></span> SOLUCIONES DIGITALES</span>
+        <h1>La tecnología que tu negocio <span>necesita.</span></h1>
+        <p class="hero-copy">Creamos soluciones informáticas prácticas para simplificar tu trabajo, impulsar tus ideas y ayudarte a crecer.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#servicios">Conoce nuestros servicios <span aria-hidden="true">→</span></a>
+          <a class="button button-ghost" href="#contacto">Hablemos</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> Tecnología clara. Soluciones a tu medida.</div>
       </div>
-      <div class="producto">
-        <h3>Producto B</h3>
-        <p>Descripción breve del producto.</p>
-        <a class="btn-whatsapp" href="https://wa.me/50496345174?text=Hola,%20me%20interesa%20el%20Producto%20B" target="_blank">
-          Consultar por WhatsApp
-        </a>
+      <div class="hero-visual reveal" aria-label="Ilustración abstracta de tecnología">
+        <div class="visual-orbit orbit-a"></div>
+        <div class="visual-orbit orbit-b"></div>
+        <div class="visual-core">
+          <span class="core-symbol">&lt;/&gt;</span>
+          <span class="core-label">IDEAS EN<br>ACCIÓN</span>
+        </div>
+        <div class="floating-chip chip-top"><span class="chip-icon">✦</span> Innovación</div>
+        <div class="floating-chip chip-bottom"><span class="chip-pulse"></span> Soluciones inteligentes</div>
+      </div>
+      <a class="scroll-cue" href="#servicios" aria-label="Desplazarse a servicios">↓</a>
+    </section>
+
+    <section class="section services-section" id="servicios">
+      <div class="section-heading reveal">
+        <span class="eyebrow">LO QUE HACEMOS</span>
+        <h2>Soluciones para avanzar</h2>
+        <p>Herramientas y acompañamiento tecnológico para hacer tus tareas más sencillas.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <div class="card-icon">⌘</div>
+          <span class="card-number">01 / DESARROLLO</span>
+          <h3>Programas personalizados</h3>
+          <p>Aplicaciones y herramientas digitales creadas según las necesidades de tu proyecto o negocio.</p>
+          <a class="text-link" href="#contacto">Solicitar información <span>↗</span></a>
+        </article>
+        <article class="service-card reveal">
+          <div class="card-icon">◇</div>
+          <span class="card-number">02 / ESTRATEGIA</span>
+          <h3>Diseño de soluciones</h3>
+          <p>Organizamos tus necesidades y proponemos soluciones prácticas para mejorar tus procesos.</p>
+          <a class="text-link" href="#contacto">Solicitar información <span>↗</span></a>
+        </article>
+        <article class="service-card reveal">
+          <div class="card-icon">⌁</div>
+          <span class="card-number">03 / ACOMPAÑAMIENTO</span>
+          <h3>Soporte continuo</h3>
+          <p>Orientación y asistencia para resolver dificultades y mantener tus herramientas funcionando.</p>
+          <a class="text-link" href="#contacto">Solicitar información <span>↗</span></a>
+        </article>
       </div>
     </section>
 
-    <!-- Video de YouTube -->
-    <section>
-      <h2>Conoce más</h2>
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/TU_VIDEO_ID" 
-              title="Video" frameborder="0" allowfullscreen></iframe>
+    <section class="section products-section" id="productos">
+      <div class="section-heading reveal">
+        <span class="eyebrow">NUESTRAS PROPUESTAS</span>
+        <h2>Productos digitales</h2>
+        <p>Conoce nuestras herramientas y consulta cuál se adapta mejor a lo que necesitas.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card reveal">
+          <div class="product-art art-blue"><span class="art-window"><i></i><i></i><i></i><b>01</b></span></div>
+          <div class="product-info">
+            <span class="product-tag">PRODUCTO A</span>
+            <h3>Producto A</h3>
+            <p>Descripción breve del producto. Agrega aquí qué problema resuelve y cuáles son sus beneficios.</p>
+            <a class="button button-whatsapp" href="https://wa.me/50496345174?text=Hola,%20me%20interesa%20el%20Producto%20A" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span>↗</span></a>
+          </div>
+        </article>
+        <article class="product-card reveal">
+          <div class="product-art art-violet"><span class="art-window"><i></i><i></i><i></i><b>02</b></span></div>
+          <div class="product-info">
+            <span class="product-tag">PRODUCTO B</span>
+            <h3>Producto B</h3>
+            <p>Descripción breve del producto. Explica aquí cómo puede ayudar a tus clientes.</p>
+            <a class="button button-whatsapp" href="https://wa.me/50496345174?text=Hola,%20me%20interesa%20el%20Producto%20B" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span>↗</span></a>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- Enlace a Google Drive -->
-    <section>
-      <h2>Recursos descargables</h2>
-      <p>Descarga nuestros archivos desde Google Drive:</p>
-      <a href="https://drive.google.com/TU_ENLACE" target="_blank">Abrir carpeta en Drive</a>
+    <section class="video-section section reveal">
+      <div class="video-copy">
+        <span class="eyebrow">DESCUBRE MÁS</span>
+        <h2>Conoce cómo podemos ayudarte</h2>
+        <p>Mira nuestro contenido y descubre más sobre las soluciones que ofrecemos.</p>
+      </div>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/TU_VIDEO_ID" title="Video de Narvaez Soluciones" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
     </section>
 
-    <!-- Formulario de contacto -->
-    <section>
-      <h2>Contáctanos</h2>
-      <form action="https://formspree.io/f/TU_FORM_ID" method="POST">
-        <label>Nombre <input type="text" name="nombre" required></label>
-        <label>Email <input type="email" name="email" required></label>
-        <label>Mensaje <textarea name="mensaje" required></textarea></label>
-        <button type="submit">Enviar</button>
+    <section class="resources-section section reveal" id="recursos">
+      <div class="resource-symbol">⇩</div>
+      <div>
+        <span class="eyebrow">CENTRO DE RECURSOS</span>
+        <h2>Herramientas a tu alcance</h2>
+        <p>Encuentra archivos y materiales disponibles para descargar desde nuestra carpeta de Google Drive.</p>
+      </div>
+      <a class="button button-primary" href="https://drive.google.com/TU_ENLACE" target="_blank" rel="noopener noreferrer">Abrir carpeta en Drive <span>↗</span></a>
+    </section>
+
+    <section class="section contact-section" id="contacto">
+      <div class="contact-copy reveal">
+        <span class="eyebrow">HABLEMOS DE TU PROYECTO</span>
+        <h2>¿Qué solución estás buscando?</h2>
+        <p>Cuéntanos qué necesitas. Completa el formulario y nos pondremos en contacto contigo.</p>
+        <div class="contact-detail"><span class="detail-icon">✉</span><span>Estamos listos para escucharte.</span></div>
+      </div>
+      <form class="contact-form reveal" action="https://formspree.io/f/TU_FORM_ID" method="POST">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" name="email" placeholder="tunombre@correo.com" autocomplete="email" required>
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos brevemente qué necesitas..." required></textarea>
+        <button class="button button-primary submit-button" type="submit">Enviar mensaje <span>→</span></button>
+        <p class="form-note">Tus datos se utilizarán únicamente para responder a tu consulta.</p>
       </form>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 Mi Negocio</p>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark">N</span><span>NARVAEZ <strong>SOLUCIONES</strong></span></a>
+    <p>Soluciones profesionales de informática.</p>
+    <span class="copyright">© <span id="year">2026</span> Narvaez Soluciones. Todos los derechos reservados.</span>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
