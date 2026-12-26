@@ -45,7 +45,7 @@ button, input, textarea { font: inherit; }
   transition: border-color .25s ease, box-shadow .25s ease;
 }
 .site-header.scrolled {
-  border-color: var(--line);
+  color: #FFFFFF;
   box-shadow: 0 10px 35px rgba(0,0,0,.2);
 }
 .nav-wrap {
@@ -57,16 +57,14 @@ button, input, textarea { font: inherit; }
   justify-content: space-between;
   gap: 28px;
 }
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  color: var(--text);
-  text-decoration: none;
-  font-size: .88rem;
-  font-weight: 800;
-  letter-spacing: .08em;
-  white-space: nowrap;
+.logo-principal {
+    position: absolute;
+    top: 7px;
+    left: 400px;
+    width: 200px;
+    height: auto;
+    z-index: 9999;
+    object-fit: contain;
 }
 .brand strong { color: #91b8ff; }
 .brand-mark {
@@ -128,19 +126,18 @@ button, input, textarea { font: inherit; }
   background: var(--cyan);
   box-shadow: 0 0 14px var(--cyan);
 }
-h1 {
-  max-width: 720px;
-  margin: 22px 0 20px;
-  font-size: clamp(3rem, 6.5vw, 5.7rem);
-  line-height: 1.04;
-  letter-spacing: -.065em;
-  font-weight: 800;
+.logo-principal {
+    animation: brillo 2s ease-in-out infinite alternate;
 }
-h1 span {
-  color: transparent;
-  background: linear-gradient(100deg, #77aaff, #55dce7 65%, #a69aff);
-  background-clip: text;
-  -webkit-background-clip: text;
+
+@keyframes brillo {
+    from {
+        filter: drop-shadow(0 0 3px rgba(0, 180, 255, 0.4));
+    }
+
+    to {
+        filter: drop-shadow(0 0 20px rgba(0, 180, 255, 1));
+    }
 }
 .hero-copy { max-width: 570px; color: var(--muted); font-size: 1.1rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
@@ -386,7 +383,7 @@ h1 span {
   .main-nav a { font-size: .78rem; }
   .main-nav .nav-cta { padding: 6px 11px; }
   .hero { min-height: auto; padding: 75px 20px 75px; }
-  h1 { font-size: clamp(2.7rem, 13vw, 4.2rem); }
+  h1 { font-size: clamp(2.7rem, 13vw, 4rem); }
   .hero-copy { font-size: 1rem; }
   .hero-visual { min-height: 290px; }
   .visual-core { width: 150px; height: 150px; border-radius: 34px; }
@@ -423,4 +420,18 @@ h1 span {
 }
 @keyframes ripple-effect {
   to { opacity: 0; transform: translate(-50%, -50%) scale(18); }
+}
+/* Adaptación para teléfonos */
+@media screen and (max-width: 768px) {
+
+    .logo-principal {
+        display: block;
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 110px;
+        height: auto;
+        z-index: 99999;
+    }
+
 }
